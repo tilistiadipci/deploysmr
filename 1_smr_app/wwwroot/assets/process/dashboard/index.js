@@ -19,7 +19,9 @@ $(function () {
     getChartTransaction();
     getChartTopRoom();
     getTableOngoing();
-    getTablePantry();
+    if (ajax.pantry_enabled) {
+        getTablePantry();
+    }
 });
 function initTable(selector){
     selector.DataTable();
@@ -81,6 +83,8 @@ function enable_datetimepicker(){
       getTableOngoing(start.format('YYYY-MM-DD'),end.format('YYYY-MM-DD'))
       // console.log('New date range selected: ' + start.format('YYYY-MM-DD') + ' to ' + end.format('YYYY-MM-DD') + ' (predefined range: ' + label + ')');
     });
+
+    if (!ajax.pantry_enabled) return;
 
     $('.input-group #daterangepicker1').daterangepicker({
         "showWeekNumbers": true,
@@ -288,6 +292,7 @@ function getMorrisLineTransaction($data) {
 }
 
 function getTablePantry(date1 = "", date2=""){
+    if (!ajax.pantry_enabled) return;
     var bs = $('#id_baseurl').val();
     if(date1 == ""){
         date1 = moment().format('YYYY-MM-DD');
