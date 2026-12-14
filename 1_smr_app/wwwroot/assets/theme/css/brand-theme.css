@@ -1,0 +1,19 @@
+/*
+ * Single source of truth for the app's primary brand color.
+ * Change --smr-brand-primary here and every shade below (gradients, hover/tint
+ * backgrounds, borders) recomputes automatically via color-mix().
+ * Destructive actions (Cancel/Decline/End meeting) intentionally use
+ * --smr-brand-danger instead, so they stay red regardless of the brand color.
+ */
+:root {
+    --smr-brand-primary: #00338D;
+    --smr-brand-primary-light: color-mix(in srgb, var(--smr-brand-primary) 65%, white);
+    --smr-brand-primary-dark: color-mix(in srgb, var(--smr-brand-primary) 78%, black);
+    --smr-brand-primary-darker: color-mix(in srgb, var(--smr-brand-primary) 45%, black);
+    --smr-brand-primary-tint: color-mix(in srgb, var(--smr-brand-primary) 7%, white);
+    --smr-brand-primary-tint-strong: color-mix(in srgb, var(--smr-brand-primary) 14%, white);
+    --smr-brand-primary-border: color-mix(in srgb, var(--smr-brand-primary) 38%, white);
+
+    --smr-brand-danger: #e83232;
+    --smr-brand-danger-dark: #c82132;
+}
